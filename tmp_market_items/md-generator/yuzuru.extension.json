@@ -1,0 +1,22 @@
+{
+  "id": "md-generator",
+  "name": "Markdown Generator",
+  "version": "0.1.0",
+  "publisher": "yuzuru",
+  "description": "Genere des tableaux Markdown a partir de JSON.",
+  "main": "index.js",
+  "engines": {
+    "yuzuru": ">=0.1.0"
+  },
+  "permissions": [
+    "tools"
+  ],
+  "contributes": {
+    "tools": [
+      {
+        "name": "json_to_table",
+        "description": "Convert JSON array to Markdown table."
+      }
+    ]
+  }
+}

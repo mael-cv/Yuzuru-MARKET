@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YuzuruMarket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root { 
+        color-scheme: dark; 
+        --bg-color: #09090b;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --card-hover-border: rgba(124, 106, 247, 0.4);
+        --text-main: #e4e4e7;
+        --text-muted: #a1a1aa;
+        --primary: #7c6af7;
+        --primary-hover: #6d5aef;
+        --primary-glow: rgba(124, 106, 247, 0.25);
+        --agent-color: #34d399;
+        --ext-color: #a78bfa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; 
+        background: var(--bg-color); 
+        background-image: radial-gradient(circle at 50% 0%, rgba(124,106,247,0.1), transparent 50%);
+        color: var(--text-main);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+        font-size: 14px;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      a { color: var(--primary); text-decoration: none; transition: color 0.2s; }
+      a:hover { color: #a78bfa; }
+      
+      header {
+        display: flex; align-items: center; gap: 16px; padding: 16px 32px;
+        border-bottom: 1px solid var(--card-border); 
+        background: rgba(9, 9, 11, 0.8);
+        backdrop-filter: blur(12px);
+        position: sticky; top: 0; z-index: 50;
+      }
+      .logo { 
+        width: 32px; height: 32px; border-radius: 8px;
+        box-shadow: 0 4px 12px var(--primary-glow);
+        background: transparent;
+      }
+      h1 { font-size: 18px; margin: 0; flex: 1; font-weight: 600; letter-spacing: -0.02em; }
+      .muted { color: var(--text-muted); font-size: 13px; }
+      
+      nav { 
+        display: flex; gap: 8px; padding: 24px 32px 0; 
+        max-width: 1200px; margin: 0 auto;
+      }
+      nav button { 
+        background: transparent; border: none; color: var(--text-muted); 
+        padding: 10px 20px; border-radius: 99px; cursor: pointer; 
+        font-size: 14px; font-weight: 500; font-family: inherit;
+        transition: all 0.2s ease;
+      }
+      nav button:hover { color: var(--text-main); background: rgba(255,255,255,0.05); }
+      nav button.active { 
+        color: #fff; background: var(--card-bg); 
+        border: 1px solid var(--card-border);
+      }
+      
+      main { 
+        padding: 24px 32px; 
+        max-width: 1200px; 
+        margin: 0 auto; 
+      }
+      
+      /* Grid for Browse */
+      #browse {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 20px;
+        animation: fadeIn 0.4s ease;
+      }
+      
+      /* Grid for Publish */
+      #publish {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 24px;
+        animation: fadeIn 0.4s ease;
+      }
+      
+      #account {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        animation: fadeIn 0.4s ease;
+      }
+      #account .card { width: 100%; max-width: 400px; }
+
+      .card { 
+        border: 1px solid var(--card-border); 
+        border-radius: 16px;
+        padding: 24px; 
+        background: var(--card-bg); 
+        backdrop-filter: blur(8px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex; flex-direction: column; gap: 14px;
+      }
+      
+      /* Only hover effect on cards in browse view */
+      #browse .card { cursor: pointer; }
+      #browse .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+        border-color: var(--card-hover-border);
+      }
+      
+      .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .badge { 
+        font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+        background: rgba(255,255,255,.06); color: var(--text-muted); 
+        text-transform: uppercase; letter-spacing: 0.05em;
+      }
+      .badge.extension { background: rgba(167, 139, 250, 0.15); color: var(--ext-color); border: 1px solid rgba(167,139,250,0.3); }
+      .badge.agent { background: rgba(52, 211, 153, 0.15); color: var(--agent-color); border: 1px solid rgba(52,211,153,0.3); }
+      
+      input, textarea, select {
+        width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border);
+        border-radius: 10px; padding: 12px 14px; color: var(--text-main); font: inherit; 
+        margin: 6px 0 16px; transition: all 0.2s; outline: none;
+      }
+      input:focus, textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-glow);
+      }
+      textarea { resize: vertical; min-height: 100px; font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.5; }
+      
+      button.primary { 
+        background: var(--primary); color: white; border: none; border-radius: 10px;
+        padding: 10px 18px; cursor: pointer; font-size: 14px; font-weight: 600; 
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      button.primary:hover:not(:disabled) { 
+        background: var(--primary-hover); 
+        transform: scale(1.02);
+        box-shadow: 0 4px 12px var(--primary-glow);
+      }
+      button.primary:active:not(:disabled) { transform: scale(0.98); }
+      button.primary:disabled { opacity: .5; cursor: not-allowed; }
+      
+      .stars { color: #fbbf24; letter-spacing: 2px; cursor: pointer; transition: transform 0.2s; font-size: 16px; }
+      .stars:hover { transform: scale(1.05); }
+      
+      .comment { 
+        border-left: 2px solid var(--card-border); padding-left: 14px; 
+        margin: 16px 0; position: relative;
+      }
+      .comment::before {
+        content: ''; position: absolute; left: -5px; top: 6px;
+        width: 8px; height: 8px; border-radius: 50%; background: var(--card-border);
+      }
+      .comment .who { color: var(--text-main); font-size: 13px; font-weight: 600; }
+      
+      .err { color: #ef4444; font-size: 13px; background: rgba(239, 68, 68, 0.1); padding: 8px 12px; border-radius: 8px; display: inline-block; margin-top: 8px; }
+      .ok { color: #10b981; font-size: 13px; background: rgba(16, 185, 129, 0.1); padding: 8px 12px; border-radius: 8px; display: inline-block; margin-top: 8px; }
+      
+      label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 4px; }
+      
+      .hidden { display: none !important; }
+      
+      h2, h3 { margin: 0; font-weight: 600; color: var(--text-main); }
+      h2 { font-size: 20px; }
+      h3 { font-size: 16px; }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      #detail {
+        animation: fadeIn 0.4s ease;
+      }
+      .detail-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+        margin-top: 24px;
+      }
+      @media (max-width: 800px) {
+        .detail-layout { grid-template-columns: 1fr; }
+      }
+      
+      .readme-content {
+        background: rgba(0,0,0,0.2); 
+        border-radius: 12px; 
+        padding: 24px;
+        border: 1px solid var(--card-border);
+        overflow-x: auto;
+      }
+      .readme-content pre {
+        white-space: pre-wrap; font-family: ui-monospace, monospace; 
+        font-size: 13px; margin: 0; color: var(--text-muted);
+        line-height: 1.6;
+      }
+      
+      .loader {
+        display: block; width: 32px; height: 32px;
+        border: 3px solid rgba(255,255,255,0.1);
+        border-radius: 50%; border-top-color: var(--primary);
+        animation: spin 1s ease-in-out infinite;
+        margin: 40px auto;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      
+      /* Utility classes */
+      .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;  
+        overflow: hidden;
+      }
+      .mb-0 { margin-bottom: 0 !important; }
+      .mt-0 { margin-top: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="icon.svg" class="logo" alt="Logo">
+      <h1>YuzuruMarket</h1>
+      <span id="who" class="muted">Non connecté</span>
+    </header>
+    <nav>
+      <button data-tab="browse" class="active">Parcourir</button>
+      <button data-tab="publish">Publier</button>
+      <button data-tab="account">Compte</button>
+    </nav>
+    <main>
+      <section id="browse"></section>
+      <section id="detail" class="hidden"></section>
+      <section id="publish" class="hidden"></section>
+      <section id="account" class="hidden"></section>
+    </main>
+
+    <script>
+      const api = (path, opts = {}) => {
+        const token = localStorage.getItem('token')
+        const headers = { ...(opts.headers || {}) }
+        if (opts.json) { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(opts.json) }
+        if (token) headers['Authorization'] = 'Bearer ' + token
+        return fetch(path, { ...opts, headers }).then(async (r) => {
+          const data = await r.json().catch(() => ({}))
+          if (!r.ok) throw new Error(data.error || 'HTTP ' + r.status)
+          return data
+        })
+      }
+      const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]))
+      const currentUser = () => JSON.parse(localStorage.getItem('user') || 'null')
+
+      function setUser(u, token) {
+        if (u) { localStorage.setItem('user', JSON.stringify(u)); localStorage.setItem('token', token) }
+        else { localStorage.removeItem('user'); localStorage.removeItem('token') }
+        renderWho(); renderAccount()
+      }
+      function renderWho() {
+        const u = currentUser()
+        document.getElementById('who').innerHTML = u ? `<strong>${esc(u.name)}</strong> · ${esc(u.email)}` : 'Non connecté'
+      }
+
+      // Tabs
+      document.querySelectorAll('nav button').forEach((b) =>
+        b.addEventListener('click', () => {
+          document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('active', x === b))
+          ;['browse','detail','publish','account'].forEach((id) =>
+            document.getElementById(id).classList.toggle('hidden', id !== b.dataset.tab))
+          
+          if (b.dataset.tab === 'browse') renderBrowse()
+        }))
+
+      // Browse
+      async function renderBrowse() {
+        const el = document.getElementById('browse')
+        el.innerHTML = '<div class="loader"></div>'
+        try {
+          const { articles } = await api('/v1/catalog')
+          if (!articles.length) { el.innerHTML = '<div class="card" style="grid-column: 1/-1; text-align: center;"><p class="muted mb-0">Aucun article publié.</p></div>'; return }
+          el.innerHTML = ''
+          for (const a of articles) el.appendChild(await card(a))
+        } catch (e) { el.innerHTML = '<div class="err">' + esc(e.message) + '</div>' }
+      }
+
+      async function card(a) {
+        const social = await api('/v1/articles/' + a.id + '/social').catch(() => ({ average: 0, count: 0 }))
+        const div = document.createElement('div'); div.className = 'card'
+        
+        div.innerHTML =
+          '<div class="row" style="margin-bottom: 4px;">' +
+          '<span class="badge ' + a.type + '">' + a.type + '</span>' +
+          '<span class="muted" style="margin-left:auto;">v' + esc(a.latestVersion) + '</span></div>' +
+          '<h2 style="font-size: 18px;">' + esc(a.name) + '</h2>' +
+          '<p class="muted line-clamp-2 mb-0" style="flex:1;">' + esc(a.description || 'Aucune description.') + '</p>' +
+          '<div class="row" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--card-border);">' +
+          '<span class="muted" style="font-weight: 500;">' + esc(a.publisher) + '</span>' +
+          '<span class="muted" style="margin-left:auto; display:flex; align-items:center; gap: 4px;">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> ' + (a.downloads || 0) + '</span>' +
+          '<span class="muted" style="display:flex; align-items:center; gap: 4px;" title="Note Moyenne"><span class="stars" style="font-size:12px;">★</span> ' + (social.average > 0 ? social.average.toFixed(1) : '-') + '</span></div>'
+            
+        div.addEventListener('click', (e) => { e.preventDefault(); renderDetail(a.id) })
+        return div
+      }
+      
+      async function renderDetail(id) {
+        document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'))
+        ;['browse','detail','publish','account'].forEach(s => document.getElementById(s).classList.toggle('hidden', s !== 'detail'))
+        const el = document.getElementById('detail')
+        el.innerHTML = '<div class="loader"></div>'
+        try {
+          const a = await api('/v1/articles/' + id)
+          const social = await api('/v1/articles/' + id + '/social').catch(() => ({ average: 0, count: 0, comments: [] }))
+          const loggedIn = !!currentUser()
+          
+          el.innerHTML =
+            '<div style="margin-bottom: 24px;">' +
+            '<button class="primary" style="background: rgba(255,255,255,0.1);" onclick="renderBrowse(); document.querySelector(\'[data-tab=browse]\').classList.add(\'active\')">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Retour au catalogue</button>' +
+            '</div>' +
+            
+            '<div class="detail-layout">' +
+            '<div>' +
+              '<div class="card" style="margin-bottom: 24px;">' +
+                '<div class="row" style="margin-bottom: 8px;">' +
+                  '<span class="badge ' + a.type + '">' + a.type + '</span>' +
+                  '<span class="muted">v' + esc(a.latestVersion) + '</span>' +
+                '</div>' +
+                '<h2 style="font-size: 28px; margin-bottom: 8px;">' + esc(a.name) + '</h2>' +
+                '<p class="muted" style="font-size: 14px;">Publié par <strong>' + esc(a.publisher) + '</strong></p>' +
+                
+                (a.tags.length ? '<div class="row" style="margin-top: 16px;">' + a.tags.map(t => '<span class="badge" style="background: rgba(255,255,255,0.04); border: 1px solid var(--card-border); color: var(--text-muted);">' + esc(t) + '</span>').join(' ') + '</div>' : '') +
+              '</div>' +
+              
+              '<div class="readme-content">' +
+                '<h3 style="margin-bottom: 16px;">README</h3>' +
+                '<pre>' + esc(a.readme || a.description || 'Aucune description disponible.') + '</pre>' +
+              '</div>' +
+            '</div>' +
+            
+            '<div>' +
+              '<div class="card" style="margin-bottom: 24px;">' +
+                '<h3>Statistiques</h3>' +
+                '<div class="row" style="margin-top: 12px;">' +
+                  '<div style="flex:1; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; text-align: center;">' +
+                    '<div style="font-size: 24px; font-weight: 700; color: var(--primary);">' + (a.downloads || 0) + '</div>' +
+                    '<div class="muted" style="font-size: 11px; text-transform: uppercase;">Téléchargements</div>' +
+                  '</div>' +
+                  '<div style="flex:1; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; text-align: center;">' +
+                    '<div style="font-size: 24px; font-weight: 700; color: #fbbf24;">' + (social.average > 0 ? social.average.toFixed(1) : '-') + '</div>' +
+                    '<div class="muted" style="font-size: 11px; text-transform: uppercase;">Note Moyenne</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              
+              '<div class="card">' +
+                '<h3>Avis & Commentaires</h3>' +
+                '<div class="comments" style="margin-top:16px;"></div>' +
+                (loggedIn
+                  ? '<div style="margin-top:16px; padding-top:16px; border-top: 1px solid var(--card-border);">' +
+                    '<div class="row" style="margin-bottom: 12px;"><span class="muted" style="font-size:12px;">Votre note:</span> <span class="rate stars">☆☆☆☆☆</span></div>' +
+                    '<textarea class="ctext" placeholder="Ajouter un commentaire..." style="min-height: 80px;"></textarea>' +
+                    '<button class="primary post" style="width: 100%;">Poster mon avis</button></div>'
+                  : '<div style="margin-top:16px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 8px; text-align: center;"><p class="muted mb-0">Connectez-vous pour noter et commenter.</p></div>') +
+              '</div>' +
+            '</div>' +
+            '</div>'
+            
+          const commentsEl = el.querySelector('.comments')
+          const renderComments = (comments) => {
+            if (!comments || !comments.length) {
+              commentsEl.innerHTML = '<p class="muted mb-0">Aucun avis pour le moment.</p>'
+              return
+            }
+            commentsEl.innerHTML = comments.map((c) =>
+              '<div class="comment"><div class="row" style="margin-bottom: 4px;"><span class="who">' + esc(c.name) + '</span> ' +
+              '<span class="muted" style="margin-left:auto; font-size:11px;">' + new Date(c.at).toLocaleDateString() + '</span></div>' +
+              '<div style="color: var(--text-muted); font-size: 13px; line-height: 1.5;">' + esc(c.text) + '</div></div>').join('')
+          }
+          renderComments(social.comments)
+          
+          if (loggedIn) {
+            const rate = el.querySelector('.rate')
+            rate.addEventListener('click', async (ev) => {
+              const rect = rate.getBoundingClientRect()
+              const value = Math.min(5, Math.max(1, Math.ceil(((ev.clientX - rect.left) / rect.width) * 5)))
+              try { const s = await api('/v1/articles/' + id + '/rating', { json: { value } }); rate.textContent = '★'.repeat(value) + '☆'.repeat(5 - value); renderComments(s.comments) }
+              catch (e) { alert(e.message) }
+            })
+            el.querySelector('.post').addEventListener('click', async () => {
+              const input = el.querySelector('.ctext'); const text = input.value.trim(); if (!text) return
+              try { const s = await api('/v1/articles/' + id + '/comments', { json: { text } }); input.value = ''; renderComments(s.comments) }
+              catch (e) { alert(e.message) }
+            })
+          }
+        } catch (e) { el.innerHTML = '<div class="err">' + esc(e.message) + '</div>' }
+      }
+
+      // Account
+      function renderAccount() {
+        const el = document.getElementById('account'); const u = currentUser()
+        if (u) {
+          el.innerHTML = '<div class="card" style="text-align: center; padding: 40px 20px;">' +
+            '<div style="width: 64px; height: 64px; border-radius: 50%; background: var(--primary-glow); border: 2px solid var(--primary); margin: 0 auto 16px; display:flex; align-items:center; justify-content:center;">' +
+            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>' +
+            '<h2 style="margin-bottom: 8px;">' + esc(u.name) + '</h2>' +
+            '<p class="muted" style="margin-top: 0; margin-bottom: 24px;">' + esc(u.email) + '</p>' +
+            '<button class="primary" id="logout" style="background: rgba(255,255,255,0.1);">Se déconnecter</button></div>'
+          document.getElementById('logout').addEventListener('click', () => { setUser(null); renderBrowse() })
+          return
+        }
+        el.innerHTML =
+          '<div class="card"><h2>Connexion</h2><p class="muted">Accédez à votre compte développeur.</p>' +
+          '<label>Email</label><input id="le" placeholder="jean@exemple.com"/>' +
+          '<label>Mot de passe</label><input id="lp" type="password" placeholder="••••••••"/>' +
+          '<button class="primary" id="loginBtn" style="width: 100%; margin-top: 8px;">Se connecter</button> <div id="lmsg"></div></div>' +
+          '<div class="card"><h2>Créer un compte</h2><p class="muted">Rejoignez la communauté Yuzuru.</p>' +
+          '<label>Nom d\'utilisateur</label><input id="rn" placeholder="Jean Dupont"/>' +
+          '<label>Email</label><input id="re" placeholder="jean@exemple.com"/>' +
+          '<label>Mot de passe</label><input id="rp" type="password" placeholder="Minimum 6 caractères"/>' +
+          '<button class="primary" id="regBtn" style="width: 100%; margin-top: 8px;">S\'inscrire</button> <div id="rmsg"></div></div>'
+        
+        document.getElementById('loginBtn').addEventListener('click', async () => {
+          try { const r = await api('/v1/auth/login', { json: { email: le.value, password: lp.value } }); setUser(r.user, r.token); renderBrowse() }
+          catch (e) { document.getElementById('lmsg').innerHTML = '<div class="err">' + esc(e.message) + '</div>' }
+        })
+        document.getElementById('regBtn').addEventListener('click', async () => {
+          try { const r = await api('/v1/auth/register', { json: { name: rn.value, email: re.value, password: rp.value } }); setUser(r.user, r.token); renderBrowse() }
+          catch (e) { document.getElementById('rmsg').innerHTML = '<div class="err">' + esc(e.message) + '</div>' }
+        })
+      }
+
+      // Publish
+      function renderPublish() {
+        const el = document.getElementById('publish')
+        el.innerHTML =
+          '<div class="card"><h2>Créer un Agent</h2><p class="muted">Publiez un preset d\'agent sur le Market.</p>' +
+          '<div style="margin-top: 16px;">' +
+          '<label>Identifiant unique</label><input id="aid" placeholder="mon-agent-super-cool"/>' +
+          '<label>Nom affiché</label><input id="anm" placeholder="Mon Super Agent"/>' +
+          '<label>Description courte</label><input id="ad" placeholder="Que fait cet agent ?"/>' +
+          '<label>README (Markdown)</label><textarea id="ard" placeholder="# Mon Agent\n\nMode d\'emploi..."></textarea>' +
+          '<label>Configuration (Preset JSON)</label>' +
+          '<textarea id="ap">' + esc(JSON.stringify({ name: 'Mon Agent', description: '', providerId: 'echo', model: 'echo-1', systemPrompt: 'You are helpful.', tools: ['read_file','search'], trigger: 'manual', enabled: true, color: '#7c6af7' }, null, 2)) + '</textarea>' +
+          '<button class="primary" id="pubA" style="width: 100%; margin-top: 8px;">Publier l\'agent</button> <div id="amsg"></div>' +
+          '</div></div>' +
+          '<div class="card"><h2>Publier une Extension</h2><p class="muted">Uploadez le bundle .tgz contenant yuzuru.extension.json et votre code.</p>' +
+          '<div style="background: rgba(0,0,0,0.2); border: 1px dashed var(--card-border); border-radius: 12px; padding: 32px; text-align: center; margin-top: 16px; margin-bottom: 16px;">' +
+          '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>' +
+          '<br><input id="ef" type="file" accept=".tgz,.gz" style="border: none; background: transparent; padding: 0; box-shadow: none;"/><br>' +
+          '<span class="muted">Formats acceptés: .tgz, .gz</span>' +
+          '</div>' +
+          '<button class="primary" id="pubE" style="width: 100%;">Publier l\'extension</button> <div id="emsg"></div></div>'
+          
+        document.getElementById('pubA').addEventListener('click', async () => {
+          const msg = document.getElementById('amsg')
+          try {
+            const preset = JSON.parse(document.getElementById('ap').value)
+            const r = await api('/v1/publish/agent', { json: { id: aid.value, name: anm.value, description: ad.value, preset, readme: document.getElementById('ard').value } })
+            msg.innerHTML = '<div class="ok">Publié ' + esc(r.id) + '@' + esc(r.version) + '</div>'; 
+            setTimeout(() => { document.querySelector('[data-tab=browse]').click() }, 1500)
+          } catch (e) { msg.innerHTML = '<div class="err">' + esc(e.message) + '</div>' }
+        })
+        document.getElementById('pubE').addEventListener('click', async () => {
+          const msg = document.getElementById('emsg'); const file = document.getElementById('ef').files[0]
+          if (!file) { msg.innerHTML = '<div class="err">Choisis un fichier .tgz</div>'; return }
+          const fd = new FormData(); fd.append('file', file)
+          const token = localStorage.getItem('token')
+          try {
+            const r = await fetch('/v1/publish/extension', { method: 'POST', headers: token ? { Authorization: 'Bearer ' + token } : {}, body: fd })
+            const data = await r.json(); if (!r.ok) throw new Error(data.error || 'HTTP ' + r.status)
+            msg.innerHTML = '<div class="ok">Publié ' + esc(data.id) + '@' + esc(data.version) + '</div>'; 
+            setTimeout(() => { document.querySelector('[data-tab=browse]').click() }, 1500)
+          } catch (e) { msg.innerHTML = '<div class="err">' + esc(e.message) + '</div>' }
+        })
+      }
+
+      renderWho(); renderBrowse(); renderPublish(); renderAccount()
+    </script>
+  </body>
+</html>

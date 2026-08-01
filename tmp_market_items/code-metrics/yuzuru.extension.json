@@ -1,0 +1,23 @@
+{
+  "id": "code-metrics",
+  "name": "Code Metrics",
+  "version": "0.1.0",
+  "publisher": "yuzuru",
+  "description": "Compte les lignes de code et la complexite.",
+  "main": "index.js",
+  "engines": {
+    "yuzuru": ">=0.1.0"
+  },
+  "permissions": [
+    "fs:read",
+    "tools"
+  ],
+  "contributes": {
+    "tools": [
+      {
+        "name": "analyze_complexity",
+        "description": "Analyze cyclomatic complexity (simulation) and line count."
+      }
+    ]
+  }
+}

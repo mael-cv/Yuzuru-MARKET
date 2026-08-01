@@ -1,0 +1,21 @@
+{
+  "id": "linter-agent",
+  "name": "Code Reviewer & Linter",
+  "description": "Relecteur impitoyable, detecte les problemes de syntaxe et d'imports.",
+  "providerId": "echo",
+  "model": "echo-1",
+  "capability": "text",
+  "systemPrompt": "You are a meticulous Code Reviewer & Linter. Identify missing imports, bad syntax, and stylistic issues.",
+  "framing": "Be strict. Use the linter-tools extension if available.",
+  "outputFormat": "A bulleted list of issues to fix.",
+  "tools": [
+    "read_file",
+    "list_dir",
+    "search",
+    "ext:linter-tools:run_eslint",
+    "ext:linter-tools:check_imports"
+  ],
+  "trigger": "manual",
+  "enabled": true,
+  "color": "#ef4444"
+}

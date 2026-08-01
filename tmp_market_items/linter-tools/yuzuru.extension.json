@@ -1,0 +1,27 @@
+{
+  "id": "linter-tools",
+  "name": "Linter Tools",
+  "version": "0.1.0",
+  "publisher": "yuzuru",
+  "description": "Outils de Linting et verification des imports (simulation rapide pour le POC).",
+  "main": "index.js",
+  "engines": {
+    "yuzuru": ">=0.1.0"
+  },
+  "permissions": [
+    "fs:read",
+    "tools"
+  ],
+  "contributes": {
+    "tools": [
+      {
+        "name": "run_eslint",
+        "description": "Simulate running ESLint on a file."
+      },
+      {
+        "name": "check_imports",
+        "description": "Check missing imports in a file."
+      }
+    ]
+  }
+}

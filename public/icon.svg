@@ -1,0 +1,6 @@
+<svg width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="500" height="500" fill="#151822"/>
+<rect x="56.5" y="56.5" width="387" height="387" rx="63.5" stroke="white"/>
+<foreignObject x="157.497" y="137.322" width="212.506" height="238.68"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="4" d="M175.5 272.5L233.935 159.644C236.911 153.897 245.125 153.878 248.127 159.612L352 358" stroke="#6F5AFC" stroke-width="28" stroke-linecap="round"/>
+<path d="M125 347L217 348" stroke="#6F5AFC" stroke-width="25" stroke-linecap="round"/>
+</svg>

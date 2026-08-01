@@ -1,0 +1,23 @@
+{
+  "id": "web-scraper",
+  "name": "Web Scraper",
+  "version": "0.1.0",
+  "publisher": "yuzuru",
+  "description": "Permet de telecharger le contenu HTML brut ou le texte d'une URL.",
+  "main": "index.js",
+  "engines": {
+    "yuzuru": ">=0.1.0"
+  },
+  "permissions": [
+    "net",
+    "tools"
+  ],
+  "contributes": {
+    "tools": [
+      {
+        "name": "fetch_web_content",
+        "description": "Fetch HTML or text from a URL."
+      }
+    ]
+  }
+}

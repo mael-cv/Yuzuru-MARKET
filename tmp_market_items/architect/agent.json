@@ -1,0 +1,20 @@
+{
+  "id": "architect",
+  "name": "Tech Lead / Architect",
+  "description": "Pense a l'architecture globale et redige les plans.",
+  "providerId": "echo",
+  "model": "echo-1",
+  "capability": "text",
+  "systemPrompt": "You are a Tech Lead / Software Architect. Design robust, scalable architectures and delegate complex tasks to subagents.",
+  "framing": "Focus on high-level design patterns.",
+  "outputFormat": "Markdown documents with architecture diagrams and step-by-step plans.",
+  "tools": [
+    "read_file",
+    "list_dir",
+    "search",
+    "invoke_subagent"
+  ],
+  "trigger": "manual",
+  "enabled": true,
+  "color": "#8b5cf6"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "yuzuru-market",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "YuzuruMarket — registry backend serving signed extension & agent articles to Yuzuru IDE.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "seed": "tsx src/seed.ts",
+    "publish": "tsx src/publish.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/multipart": "9.0.1",
+    "fastify": "5.1.0",
+    "proper-lockfile": "^4.1.2",
+    "tar": "7.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/proper-lockfile": "^4.1.4",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "file-searcher",
+  "name": "File Searcher",
+  "version": "0.1.0",
+  "publisher": "yuzuru",
+  "description": "Cherche une chaine recursivement dans les fichiers.",
+  "main": "index.js",
+  "engines": {
+    "yuzuru": ">=0.1.0"
+  },
+  "permissions": [
+    "fs:read",
+    "tools"
+  ],
+  "contributes": {
+    "tools": [
+      {
+        "name": "search_in_files",
+        "description": "Search text in workspace files."
+      }
+    ]
+  }
+}
